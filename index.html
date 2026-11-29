@@ -144,6 +144,17 @@
   .arch-card h3 i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; flex:0 0 auto; margin-top:7px}
   .arch-card p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.65} .arch-card p b{color:var(--ink)}
 
+  /* Projects */
+  .project-card{background:linear-gradient(160deg,#142034,#0c1424); border:1px solid var(--line-strong); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-lg); position:relative; overflow:hidden}
+  .project-card::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(380px 160px at 90% 0%, rgba(230,200,124,.09), transparent 60%)}
+  .project-card h3{font-family:"Newsreader",Georgia,serif; font-size:26px; margin:0 0 6px; line-height:1.2; position:relative; z-index:1}
+  .project-tagline{margin:0 0 14px; color:var(--gold-bright); font-size:17px; font-style:italic; line-height:1.5; position:relative; z-index:1}
+  .project-card ul{margin:0 0 20px; padding-left:18px; color:var(--ink-2); position:relative; z-index:1}
+  .project-card li{margin:8px 0; line-height:1.62}
+  .project-card li::marker{color:var(--accent)}
+  .project-card .btn{position:relative; z-index:1}
+  @media (max-width:560px){ .project-card{padding:20px} }
+
   /* Timeline */
   .timeline{position:relative; margin-left:6px}
   .timeline::before{content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--accent),var(--line-strong)); border-radius:2px}
@@ -230,6 +241,7 @@
     <nav class="nav" aria-label="Page sections">
       <a href="#about" data-nav="about">About</a>
       <a href="#architecture" data-nav="architecture">Architecture</a>
+      <a href="#projects" data-nav="projects">Projects</a>
       <a href="#experience" data-nav="experience">Experience</a>
       <a href="#skills" data-nav="skills">Skills</a>
       <a href="#education" data-nav="education">Education</a>
@@ -362,6 +374,24 @@
           <h3><i></i> Platform Modernization — Cerner</h3>
           <p>At Cerner, <b>architect and technical lead for the Orion UI platform modernization</b> for Physician Documentation (React / Node.js across iOS / Android / web) on the EMR platform — architecture ownership and technical leadership long before the manager title.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" data-section="projects">
+      <div class="section-head reveal">
+        <h2>Featured Project</h2>
+        <p>Open source · Built end-to-end</p>
+      </div>
+      <div class="project-card card-hover reveal">
+        <h3>AgentGate — GenAI Support-Resolution Platform</h3>
+        <p class="project-tagline">Resolves customer conversations with AI your compliance team can approve and your CFO can read.</p>
+        <ul>
+          <li>Multi-tenant LLM gateway over LiteLLM — any model per tenant, with circuit breakers, rate limits, and a per-call cost ledger; routing runs a cost ladder from free open-weight models to premium providers.</li>
+          <li>Knowledge-base-grounded answers with citations and an eval harness wired as a CI quality gate; LangGraph agent with human-in-the-loop handoff.</li>
+          <li>169 tests, architecture RFC and decision records, one-command Cloud Run deployment via Terraform and GitHub Actions.</li>
+        </ul>
+        <a class="btn btn-secondary" href="https://github.com/aniketbochare/agentgate" target="_blank" rel="noopener">View on GitHub ↗</a>
       </div>
     </section>
 
